@@ -1,69 +1,156 @@
-﻿# InsightFlow AI
+# InsightFlow AI
 
 **Automated Data Analytics & Business Reporting**
 
-[Try the sample](#try-the-sample) · [Run locally](#run-locally) · [Deployment checklist](RELEASE.md) · [Learning guide](GUIDE.md)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-2563EB)](https://insightflow-bi.streamlit.app/)
+![Python](https://img.shields.io/badge/Python-3.14-3776AB)
+![SQL](https://img.shields.io/badge/Database-SQLite-003B57)
+![Tests](https://img.shields.io/badge/Tests-78_Passed-16A34A)
 
-A sales manager wants to know which products drive revenue and whether a change in sales reflects incomplete data. Manually cleaning spreadsheets, rebuilding charts and copying totals into reports makes it easy to compare different sets of rows. InsightFlow AI lets an analyst review data quality, approve changes and generate a dashboard and two reports from one selection.
+**[Launch Live Application](https://insightflow-bi.streamlit.app/)**
 
-![Business Analysis with the synthetic retail sample](screenshots/dashboard-desktop.png)
+[Try the sample](#try-the-sample) · [Features](#key-features) · [Run locally](#run-locally) · [Learning guide](GUIDE.md)
 
-## Try the sample
+## Project Overview
 
-1. Launch the application and select **Try Sample Dataset**. The synthetic [retail CSV](samples/retail_sales.csv) contains 96 order lines across six months. The app calculates KPIs from those rows.
-2. Open **Data Profiling** to find the missing region. In **Data Cleaning**, review the options and select **Apply Cleaning** to create a separate copy. You can reset or download that copy.
-3. In **Business Analysis**, expand **Analysis settings** to choose Original or Cleaned. Use **Sales** for order metrics or **General** for a numeric measure and category. Check the field mapping.
-4. Choose **Office** in the category filter and click **Run Analysis**. Compare the KPI with the category table. **Reset Filters** returns to the full selection. UTC date filters include both endpoints.
-5. In **Visualizations**, switch between bars and a donut for suitable category totals, or a line and columns for the monthly trend. Scroll to the histogram and box plot to review unusual values.
-6. In **Report Generation**, download the Excel workbook or self-contained HTML report. No upload, API key or paid account is needed for this walkthrough.
+InsightFlow AI is an end-to-end data analytics application that transforms CSV and Excel datasets into interactive dashboards, statistical insights and downloadable business reports.
 
-[Desktop visualizations](screenshots/visualizations-desktop.png) · [Mobile dashboard](screenshots/dashboard-mobile.png) · [Mobile visualizations](screenshots/visualizations-mobile.png)
+The application simplifies repetitive analytical tasks by combining data profiling, user-controlled cleaning, SQL-based business analysis, visualization and automated reporting in a single workspace.
 
-## Architecture and workflow
+## Business Problem
+
+Businesses frequently spend time manually cleaning spreadsheets, calculating KPIs, identifying unusual values and preparing reports. This process can introduce inconsistencies and repetitive work.
+
+InsightFlow AI provides a centralized analytics workspace that helps users review data quality, perform analysis and generate reports from consistent analytical results.
+
+## Application Preview
+
+![Business Analysis Dashboard](screenshots/dashboard-desktop.png)
+
+![Interactive Visualizations](screenshots/visualizations-desktop.png)
+
+[Mobile Dashboard](screenshots/dashboard-mobile.png) · [Mobile Visualizations](screenshots/visualizations-mobile.png)
+
+## Key Features
+
+| Feature | Description |
+|---|---|
+| Data Ingestion | Upload CSV, XLSX and XLS files up to 20 MB |
+| Data Profiling | Identify missing values, duplicates, column types and completeness |
+| Data Cleaning | Apply approved transformations while preserving original data |
+| Statistical Analysis | Calculate descriptive statistics, quartiles and IQR outliers |
+| SQL Analytics | Calculate business KPIs using in-memory SQLite |
+| Interactive Filters | Explore mapped categories, regions, products and date ranges |
+| Data Visualization | Interactive bar, line, donut, histogram and box plots |
+| Automated Reporting | Download Excel workbooks and offline HTML reports |
+| AI Insights | Optional Gemini integration, disabled in the public deployment |
+| Sample Dataset | Explore the application without uploading personal data |
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.14 | Application development and automation |
+| Pandas | Data cleaning and analysis |
+| NumPy | Numerical and statistical operations |
+| SQLite | SQL-based business analytics |
+| Plotly | Interactive visualizations |
+| Streamlit | Web application interface |
+| Openpyxl | Excel processing and reporting |
+| Jupyter Notebook | Analytical development and validation |
+| unittest | Automated testing |
+| Git and GitHub | Version control and source code management |
+| Streamlit Community Cloud | Live website hosting |
+
+## Architecture and Workflow
 
 ```mermaid
 flowchart TD
     A[CSV, Excel or synthetic sample] --> B[Streamlit session]
     B --> C[Pandas and NumPy profiling]
-    C --> D{User selects version}
-    D --> E[Original]
+    C --> D{Select data version}
+    D --> E[Original data]
     D --> F[Approved cleaned copy]
-    E --> G[Map columns and filter rows]
+    E --> G[Column mapping and filters]
     F --> G
-    G --> H[In-memory SQLite queries and Pandas summaries]
-    H --> I[KPIs, tables and Plotly charts]
-    H -. Optional approved aggregate summary .-> J[Gemini]
-    J -. Only successful insights .-> K[Excel and offline HTML]
-    I --> K
+    G --> H[SQLite queries and Pandas summaries]
+    H --> I[Business KPIs and tables]
+    I --> J[Interactive Plotly dashboards]
+    J --> K[Excel and HTML reports]
+    H -. Optional aggregate summary .-> L[Gemini - Disabled]
+    L -. Successful insights only .-> K
 ```
 
-| Business task | How the app handles it |
-|---|---|
-| Check reliability | Pandas and NumPy calculate missing cells, duplicate rows, completeness and IQR outlier candidates. |
-| Prepare a copy | Users control filling, deduplication, whitespace, names, data types and identifier roles. |
-| Compare performance | SQLite groups mapped fields, counts distinct orders and totals revenue. Pandas calculates monthly changes and handles missing or zero baselines. |
-| Explore and share | Streamlit keeps selections in session state. Plotly renders interactive charts. Openpyxl formats workbooks and the HTML export embeds charts for offline use. |
+## Try the Sample
 
-## Project structure
+1. Open the [live application](https://insightflow-bi.streamlit.app/).
+2. Select **Try Sample Dataset** to load 96 synthetic retail order lines across six months.
+3. Open **Data Profiling** to review data quality.
+4. Open **Data Cleaning**, select the required operations and apply approved changes.
+5. Open **Business Analysis**, select Sales or General analysis and review column mappings.
+6. Apply available filters and click **Run Analysis**.
+7. Explore interactive charts in **Visualizations**.
+8. Download Excel and HTML reports from **Report Generation**.
+
+No API key or paid account is required for the core analytics workflow.
+
+### Sample Dataset Results
+
+The following results are calculated using the original synthetic retail dataset without filters.
+
+| Business KPI | Value |
+|---|---:|
+| Dataset rows | 96 |
+| Total revenue | 282,356.20 |
+| Distinct orders | 80 |
+| Total quantity | 202 |
+| Average order value | 3,529.45 |
+
+These values are specific to the included demonstration dataset. Results change dynamically when users upload, clean or filter data.
+
+## Project Structure
 
 ```text
 InsightFlowAI/
-├── app.py, styles.css                 Streamlit UI and session workflow
-├── reader.py, profiling.py, cleaning.py
-├── business_analysis.py, visualization.py
-├── ai_insights.py, reporting.py
-├── .streamlit/config.toml
-├── samples/                           Two CSV files and one Excel workbook
-├── notebooks/                         Seven learning and validation notebooks
-├── tests/                             Automated unittest suite
-├── screenshots/                       Desktop and mobile sample views
-├── requirements.txt, requirements-notebook.txt
-└── README.md, GUIDE.md, RELEASE.md, AGENTS.md, WINDOWS-VSCODE.txt, .gitignore
+├── .streamlit/
+│   └── config.toml
+├── notebooks/
+├── samples/
+├── screenshots/
+├── tests/
+├── app.py
+├── reader.py
+├── profiling.py
+├── cleaning.py
+├── business_analysis.py
+├── visualization.py
+├── ai_insights.py
+├── reporting.py
+├── styles.css
+├── requirements.txt
+├── requirements-notebook.txt
+├── .gitignore
+├── README.md
+├── GUIDE.md
+├── RELEASE.md
+├── AGENTS.md
+└── WINDOWS-VSCODE.txt
 ```
 
-## Run locally
+## Run Locally
 
-Use Python 3.14. Start in the folder containing `app.py` so Streamlit loads the project configuration. For a fresh checkout on Windows PowerShell run
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/mrunaljadhavdm/InsightFlowAI.git
+cd InsightFlowAI
+```
+
+### 2. Create a virtual environment
+
+Use Python 3.14.
+
+**Windows PowerShell**
 
 ```powershell
 py -3.14 -m venv .venv
@@ -71,7 +158,7 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-On Linux with Python 3.14 installed run
+**Linux**
 
 ```bash
 python3.14 -m venv .venv
@@ -80,21 +167,70 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Open [localhost](http://localhost:8501) and stop the server with Ctrl+C. In the existing VS Code workspace reuse the parent environment as shown in [Windows instructions](WINDOWS-VSCODE.txt). Only notebook users need `python -m pip install -r requirements-notebook.txt` in their active environment.
+Open http://localhost:8501 in your browser.
 
-## Testing and validation
+For notebook development, install the separate notebook dependencies:
 
-In an activated environment run `python -m unittest discover -s tests -v`. **78 passed, 0 failed** in the clean Python 3.14 environment. Tests use synthetic fixtures, Streamlit AppTest, Pandas cross-checks and mocked API calls. See [release evidence](RELEASE.md) for measured results and deployment steps.
+```bash
+python -m pip install -r requirements-notebook.txt
+```
 
-## Security, privacy and limits
+## Testing and Validation
 
-- Upload UTF-8 CSV, XLSX or XLS files up to 20 MB. Large workbooks can expand significantly in memory. Use small, trusted files. Legacy XLS depends on xlrd, which Pandas has marked for future removal.
-- The app holds visitor data in Streamlit session state and uses an in-memory database. It has no permanent upload store or shared dataset cache. A disconnected session may remain in memory temporarily. Download work before refreshing. Reports and cleaned files can contain sensitive values.
-- Fixed SQL queries run against internal field names. CSV exports guard formula-like strings, Excel exports store text literally and HTML escapes table content and embedded chart data.
-- Filters operate on mapped fields. Label filters support up to 500 distinct values. Reports describe the selected rows. Profiling and cleaned file downloads cover the full chosen dataset. Outliers are review candidates.
-- **Live Gemini API verification remains pending.** AI is optional and mock-tested. Leave the key unset. Enabling AI later requires configuration and user approval before sending a summary externally. Never commit secrets or private notebook outputs.
+Run the automated test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The production preparation test run reported:
+
+- 78 automated tests passed.
+- 0 failed tests.
+- Clean environment installation completed.
+- Desktop and mobile viewport testing completed.
+- Application startup without Gemini verified.
+
+Live deployment checks also covered Excel ingestion, data profiling, statistical calculations, business KPIs, combined filters and Excel and HTML report consistency.
+
+See [RELEASE.md](RELEASE.md) for release evidence and deployment instructions.
+
+## Security and Privacy
+
+- API credentials are retrieved through environment variables and are not intentionally stored in source code.
+- Environment files, secret files and virtual environments are excluded through `.gitignore`.
+- Uploaded datasets are held in Streamlit session state.
+- SQLite analysis uses an in-memory database.
+- Original datasets are preserved during approved cleaning operations.
+- CSV and Excel exports include formula injection protections.
+- HTML reports escape untrusted table content.
+- Users should avoid uploading confidential or personal datasets to the public demonstration.
+
+## Current Limitations
+
+- Uploaded files are limited to 20 MB.
+- Large Excel workbooks may require substantial memory.
+- Session data may be lost when a browser session ends.
+- Label filters support up to 500 distinct values.
+- Legacy XLS support depends on xlrd.
+- Outliers are identified for review rather than automatically removed.
+- Gemini integration is implemented and mock-tested but intentionally disabled in the public deployment to avoid potential API costs and credential exposure. Live API verification remains pending.
+
+The core analytics and reporting functionality operates independently of Gemini.
+
+## Deployment
+
+The application is published through GitHub and deployed using Streamlit Community Cloud.
+
+- **Live Application:** https://insightflow-bi.streamlit.app/
+- **GitHub Repository:** https://github.com/mrunaljadhavdm/InsightFlowAI
+- **Deployment Guide:** [RELEASE.md](RELEASE.md)
+- **Project Learning Guide:** [GUIDE.md](GUIDE.md)
 
 ## Developer
 
-**Mrunal Jadhav** · [GitHub](https://github.com/mrunaljadhavdm)
+**Mrunal Jadhav**
 
+Data Analytics | SQL | Python | Excel | Power BI
+
+[GitHub Profile](https://github.com/mrunaljadhavdm)
