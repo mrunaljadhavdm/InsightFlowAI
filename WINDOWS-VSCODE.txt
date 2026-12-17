@@ -1,0 +1,20 @@
+InsightFlow AI | Windows and VS Code
+
+Open the workspace containing .venv and InsightFlowAI. Select the existing
+.venv Python 3.14 interpreter in VS Code. With the Jupyter extension, open
+InsightFlowAI/notebooks/01_data_profiling.ipynb and select the same kernel.
+Run All to check the synthetic example against the Streamlit calculations.
+Repeat for InsightFlowAI/notebooks/02_data_cleaning.ipynb.
+
+From the workspace root in PowerShell run
+
+Set-Location InsightFlowAI
+..\.venv\Scripts\python.exe -m unittest discover -s tests -v
+..\.venv\Scripts\python.exe -m streamlit run app.py
+
+Visit http://localhost:8501 and try samples/sales.xlsx. Switch to Inventory.
+Review roles and Data Cleaning options, then choose Apply Cleaning.
+Use the cleaned CSV or Excel buttons to export. Reset clears the applied
+result and history. Always start from the folder containing app.py so the
+Streamlit configuration disables alternate table exports.
+Stop with Ctrl+C. See README.md for dependency installation.

@@ -1,0 +1,82 @@
+.stMain .st-key-business_kpis [data-testid="stMetric"] {padding:.65rem .85rem!important}
+.st-key-dashboard_grid {gap:.65rem}
+.st-key-dashboard_grid [data-testid="stColumn"] {
+    background:white; border:1px solid #E2E8F0; border-radius:14px; padding:.3rem!important;
+}
+.st-key-business_kpis [data-testid="stMetricValue"] {font-size:clamp(1.15rem,2vw,1.65rem); font-weight:650}
+.st-key-business_kpis [data-testid="stMetricLabel"] {color:#475569}
+@media (max-width: 700px) {
+    .st-key-business_kpis [data-testid="stColumn"] {min-width:45%!important; flex:1 1 45%!important}
+    .st-key-dashboard_grid [data-testid="stColumn"] {min-width:100%!important}
+}
+
+.stMainBlockContainer {max-width:1240px; padding:3.5rem clamp(1rem,4vw,4rem) 4rem}
+.stMain h1,.stMain h2,.stMain h3 {color:#0F172A; letter-spacing:-.032em}
+.stMain [data-testid="stCaptionContainer"] p {color:#64748B!important; line-height:1.55}
+.stMain [data-testid="stVerticalBlockBorderWrapper"],
+.stMain [data-testid="stMetric"],.stMain [data-testid="stExpander"] details {
+    background:#fff; border-color:#E2E8F0; border-radius:14px; box-shadow:0 2px 5px #0f172a05
+}
+.stMain [data-testid="stMetric"] {border:1px solid #E2E8F0; padding:.4rem; border-top:3px solid #3B82F6}
+[data-testid="stMetricValue"],[data-testid="stMetricValue"] * {
+    color:#0F172A; font-weight:650; white-space:normal; overflow-wrap:anywhere; letter-spacing:-.02em
+}
+.stMain [data-testid="stFileUploaderDropzone"] {
+    border:1.5px dashed #3B82F6; padding:2rem 1.4rem; background:white; border-radius:14px
+}
+.stMain [data-testid="stFileUploaderDropzone"]:hover {background:#eff6ff}
+.stMain [data-testid="stDataFrame"] {border-radius:12px; overflow:hidden}
+.stMain button[kind="secondary"] {background:white}
+.st-key-hero {padding:1rem 0 1.25rem}
+.st-key-hero h1 {font-size:.9rem; letter-spacing:.03em; padding:0; color:#2563EB}
+.st-key-hero .headline {font-size:clamp(2.2rem,4.45vw,4rem); line-height:1.08; max-width:17ch;
+    font-weight:740; letter-spacing:-.05em; text-wrap:balance}
+.headline span {color:#2563EB}
+.st-key-hero [data-testid="stMarkdownContainer"]>p {font-size:1.15rem;color:#64748B}
+.st-key-workflow [role="progressbar"]>div {background:#E2E8F0}
+.st-key-workflow [role="progressbar"]>div>div {background:#2563EB}
+.st-key-hero button [data-testid="stMarkdownContainer"] p {font-size:1rem;color:inherit}
+.st-key-hero button[kind="primary"] p {color:#fff!important}
+.stMain .stPrintBorderedColumn,.st-key-workflow {background:white;box-shadow:0 2px 6px #0F172A06}
+.st-key-features span[role="img"] {background:#EFF6FF;padding:.5rem;border-radius:.7rem;font-size:1.45rem!important}
+.st-key-features button span[role="img"] {background:none;padding:0;font-size:1rem!important}
+[data-testid="stCaptionContainer"] {opacity:1!important}
+.st-key-hero button {padding:.55rem 1.1rem}
+.st-key-features [data-testid="stColumn"]:hover {border-color:#3B82F6; box-shadow:0 3px 12px #2563eb0d}
+.st-key-features button p {font-size:.87rem; font-weight:600; color:#2563EB}
+.st-key-features [data-testid="stCaptionContainer"] {min-height:4rem}
+.st-key-features [data-testid="stMarkdownContainer"] strong {font-size:1.1rem}
+[data-testid="stSidebar"] {background:#0F172A}
+[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {padding-top:1.5rem}
+[data-testid="stSidebar"] [data-testid="stRadio"],
+[data-testid="stSidebar"] [role="radiogroup"] {width:100%!important;align-items:stretch;gap:.32rem}
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    width:100%!important;padding:.64rem .78rem; border-radius:.62rem; margin:0; color:#E2E8F0
+}
+[data-testid="stSidebar"] [role="radiogroup"]>div {width:100%}
+[data-testid="stSidebar"] [role="radiogroup"] label:not(:has(input:checked)):hover {background:#1E293B}
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {color:#CBD5E1!important}
+[data-testid="stSidebar"] label:has(input:checked) {background:#2563EB; color:#FFFFFF}
+[data-testid="stSidebar"] label:has(input:focus-visible) {outline:2px solid #3B82F6}
+[data-testid="stSidebar"] [data-testid="stRadioOption"]>div>div:first-child {display:none}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] p {font-size:.97rem; color:inherit}
+[data-testid="stSidebar"] [data-testid="stRadioOption"] span {margin-right:.45rem}
+[data-testid="stSidebar"] [data-testid="stText"] {overflow-wrap:anywhere; color:#FFFFFF}
+.brand {display:flex;align-items:center;gap:.75rem;font-size:1.28rem;font-weight:700;letter-spacing:-.03em;
+    color:#fff;margin:.4rem 0 1rem}
+.brand span {display:flex;align-items:end;justify-content:center;gap:3px;background:#2563EB;
+    width:36px;height:36px;padding:9px 0;border-radius:10px}
+.brand i {width:4px;height:9px;background:#fff;border-radius:2px}
+.brand i:nth-child(2) {height:14px}
+.brand i:last-child {height:19px}
+/* The sidebar replaces the tab strip, including its underline. */
+.stTabs [role="tablist"],
+.stTabs [data-baseweb="tab-border"],
+.stTabs [data-baseweb="tab-highlight"] {display:none!important}
+@media(max-width:700px){
+    .stMainBlockContainer {padding:3.5rem 1rem 2rem}
+    .stMain h1:not(.st-key-hero h1) {font-size:1.9rem}
+    .st-key-features [data-testid="stCaptionContainer"] {min-height:0}
+    .st-key-hero button {padding:.45rem .65rem}
+    [data-testid="stMetricValue"] {font-size:1.55rem}
+}
